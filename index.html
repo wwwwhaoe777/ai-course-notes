@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一份面向初学者的人工智能课程笔记，覆盖机器学习、神经网络、计算机视觉、自然语言处理、生成式 AI 与强化学习。"
+    />
+    <meta name="theme-color" content="#f4f1e8" />
+    <title>AI Field Notes · 人工智能课程笔记</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        const savedTheme = localStorage.getItem("ai-notes-theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#course-content">跳到课程正文</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="AI Field Notes 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M7 13.5 20 6l13 7.5v13L20 34 7 26.5z" />
+              <circle cx="20" cy="20" r="4.5" />
+              <path d="M20 6v9.5M7 13.5l8.2 4.7M33 13.5l-8.2 4.7M7 26.5l8.2-4.7M33 26.5l-8.2-4.7M20 34v-9.5" />
+            </svg>
+          </span>
+          <span>
+            <strong>AI FIELD NOTES</strong>
+            <small>人工智能课程笔记</small>
+          </span>
+        </a>
+
+        <nav class="topnav" aria-label="主导航">
+          <a href="#roadmap">学习路径</a>
+          <a href="#concept-map">知识地图</a>
+          <a href="#quiz">自测</a>
+          <a href="#toolbox">工具箱</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-button search-trigger" type="button" aria-label="搜索课程笔记">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <span>搜索</span>
+            <kbd>⌘ K</kbd>
+          </button>
+          <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span></span> OPEN COURSE NOTES · 2026</p>
+            <h1>
+              从直觉到模型，
+              <br />
+              读懂<span class="highlight">人工智能</span>
+            </h1>
+            <p class="hero-lead">
+              一套持续生长的 AI 学习手册。用可视化、公式与最小示例，把零散概念连成可理解、可复用的知识网络。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#roadmap">
+                开始学习
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14 0M14 7l5 5-5 5" /></svg>
+              </a>
+              <button class="button button-ghost search-trigger" type="button">
+                检索关键词
+                <span class="button-key">/</span>
+              </button>
+            </div>
+            <div class="hero-meta" aria-label="课程信息">
+              <span><strong>06</strong> 核心章节</span>
+              <span><strong>18</strong> 关键概念</span>
+              <span><strong>100%</strong> 免费开放</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="神经网络结构示意图">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="model-card">
+              <div class="model-card-head">
+                <span class="live-dot"></span>
+                <span>NEURAL NETWORK</span>
+                <span>01 / 04</span>
+              </div>
+              <svg class="network" viewBox="0 0 520 400" role="img" aria-labelledby="network-title">
+                <title id="network-title">由输入层、隐藏层和输出层组成的前馈神经网络</title>
+                <defs>
+                  <linearGradient id="lineGradient" x1="0" x2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity=".15" />
+                    <stop offset="50%" stop-color="currentColor" stop-opacity=".65" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity=".15" />
+                  </linearGradient>
+                </defs>
+                <g class="network-lines">
+                  <path d="M83 96 227 76M83 96 227 152M83 96 227 228M83 96 227 304" />
+                  <path d="M83 200 227 76M83 200 227 152M83 200 227 228M83 200 227 304" />
+                  <path d="M83 304 227 76M83 304 227 152M83 304 227 228M83 304 227 304" />
+                  <path d="M257 76 405 138M257 76 405 262M257 152 405 138M257 152 405 262M257 228 405 138M257 228 405 262M257 304 405 138M257 304 405 262" />
+                </g>
+                <g class="network-nodes">
+                  <circle cx="83" cy="96" r="17" />
+                  <circle cx="83" cy="200" r="17" />
+                  <circle cx="83" cy="304" r="17" />
+                  <circle class="active" cx="242" cy="76" r="15" />
+                  <circle cx="242" cy="152" r="15" />
+                  <circle class="active" cx="242" cy="228" r="15" />
+                  <circle cx="242" cy="304" r="15" />
+                  <circle cx="405" cy="138" r="21" />
+                  <circle class="active" cx="405" cy="262" r="21" />
+                </g>
+                <g class="network-labels">
+                  <text x="83" y="348">INPUT</text>
+                  <text x="219" y="358">HIDDEN</text>
+                  <text x="385" y="318">OUTPUT</text>
+                </g>
+              </svg>
+              <div class="loss-chip">
+                <span>LOSS</span>
+                <strong>0.031</strong>
+                <i></i>
+              </div>
+              <div class="formula-chip">
+                <span>ŷ = σ(Wx + b)</span>
+              </div>
+            </div>
+            <div class="floating-note note-one">
+              <span>激活函数</span>
+              <strong>ReLU(x) = max(0, x)</strong>
+            </div>
+            <div class="floating-note note-two">
+              <span>学习目标</span>
+              <strong>min L(y, ŷ)</strong>
+            </div>
+          </div>
+        </div>
+        <div class="marquee" aria-hidden="true">
+          <div>
+            <span>MACHINE LEARNING</span><i></i>
+            <span>NEURAL NETWORKS</span><i></i>
+            <span>COMPUTER VISION</span><i></i>
+            <span>NLP</span><i></i>
+            <span>GENERATIVE AI</span><i></i>
+            <span>REINFORCEMENT LEARNING</span><i></i>
+            <span>MACHINE LEARNING</span><i></i>
+            <span>NEURAL NETWORKS</span><i></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-shell" id="roadmap">
+        <aside class="sidebar">
+          <div class="sidebar-sticky">
+            <div class="progress-card">
+              <div class="progress-copy">
+                <span>YOUR PROGRESS</span>
+                <strong><span id="progress-percent">0</span>%</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true"><i id="progress-bar"></i></div>
+              <p id="progress-message">完成第一课，建立你的 AI 知识坐标。</p>
+            </div>
+            <nav class="toc" aria-label="课程目录">
+              <p>课程目录</p>
+              <a href="#module-01" data-section="module-01"><span>01</span> AI 全景地图</a>
+              <a href="#module-02" data-section="module-02"><span>02</span> 机器学习基础</a>
+              <a href="#module-03" data-section="module-03"><span>03</span> 神经网络</a>
+              <a href="#module-04" data-section="module-04"><span>04</span> 计算机视觉</a>
+              <a href="#module-05" data-section="module-05"><span>05</span> 语言与 Transformer</a>
+              <a href="#module-06" data-section="module-06"><span>06</span> 生成式 AI</a>
+            </nav>
+            <a class="github-card" href="https://github.com/wwwwhaoe777/ai-course-notes" target="_blank" rel="noreferrer">
+              <span>保持好奇，持续更新</span>
+              <strong>在 GitHub 查看项目</strong>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
+        </aside>
+
+        <div class="course-content" id="course-content">
+          <section class="section-head reveal">
+            <div>
+              <p class="section-index">01 — CURRICULUM</p>
+              <h2>六个章节，搭起完整认知</h2>
+            </div>
+            <p>从“模型如何学习”出发，逐步进入深度网络、感知与生成，最后用自测检验理解。</p>
+          </section>
+
+          <div class="filter-row reveal" role="group" aria-label="筛选课程章节">
+            <button class="filter-button active" type="button" data-filter="all">全部</button>
+            <button class="filter-button" type="button" data-filter="foundation">基础</button>
+            <button class="filter-button" type="button" data-filter="deep">深度学习</button>
+            <button class="filter-button" type="button" data-filter="generative">生成式</button>
+            <span class="filter-result"><span id="visible-count">6</span> 个章节</span>
+          </div>
+
+          <div class="module-list" id="module-list">
+            <article
+              class="module-card reveal"
+              id="module-01"
+              data-category="foundation"
+              data-title="AI 全景地图"
+              data-keywords="人工智能 AI 机器学习 深度学习 符号主义 连接主义 关系 范围"
+            >
+              <div class="module-rail">
+                <span>01</span>
+                <button class="lesson-toggle" type="button" aria-label="标记 AI 全景地图为已完成" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7" /></svg>
+                </button>
+              </div>
+              <div class="module-body">
+                <div class="module-meta">
+                  <span>FOUNDATION</span><i></i><span>12 MIN</span>
+                </div>
+                <h3>AI 全景地图：先分清边界</h3>
+                <p>
+                  人工智能是目标，机器学习是实现路径，深度学习是其中以多层神经网络为核心的方法。理解三者关系，才能避免把模型能力与人类智能直接画等号。
+                </p>
+                <div class="concept-grid">
+                  <div><span>AI</span><strong>让机器表现出智能行为</strong></div>
+                  <div><span>ML</span><strong>从数据中归纳规律</strong></div>
+                  <div><span>DL</span><strong>用深层网络学习表示</strong></div>
+                </div>
+                <details>
+                  <summary>展开本章速记 <span>+</span></summary>
+                  <div class="details-content">
+                    <p>典型监督学习流程：收集数据 → 定义特征与标签 → 选择模型 → 定义损失函数 → 优化参数 → 在未见数据上评估。</p>
+                    <p>模型在训练集上表现好、在新数据上表现差，称为过拟合；两者都差，则通常意味着欠拟合。</p>
+                  </div>
+                </details>
+                <div class="tag-row"><span>#人工智能</span><span>#学习范式</span><span>#泛化</span></div>
+              </div>
+            </article>
+
+            <article
+              class="module-card reveal"
+              id="module-02"
+              data-category="foundation"
+              data-title="机器学习基础"
+              data-keywords="机器学习 监督 无监督 强化学习 损失函数 梯度 过拟合 训练集 验证集 测试集"
+            >
+              <div class="module-rail">
+                <span>02</span>
+                <button class="lesson-toggle" type="button" aria-label="标记机器学习基础为已完成" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7" /></svg>
+                </button>
+              </div>
+              <div class="module-body">
+                <div class="module-meta">
+                  <span>FOUNDATION</span><i></i><span>18 MIN</span>
+                </div>
+                <h3>机器如何“学习”</h3>
+                <p>
+                  学习不是背诵答案，而是调整模型参数，使预测分布逐渐接近真实数据。损失函数定义错误，梯度告诉参数应该往哪里移动。
+                </p>
+                <div class="formula-panel">
+                  <div>
+                    <span>参数更新</span>
+                    <code>θ ← θ − η ∇<sub>θ</sub>L(θ)</code>
+                  </div>
+                  <button class="copy-button" type="button" data-copy="θ ← θ − η ∇θL(θ)" aria-label="复制梯度下降公式">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                  </button>
+                </div>
+                <div class="concept-grid two">
+                  <div><span>SUPERVISED</span><strong>用带标签样本学习映射</strong></div>
+                  <div><span>UNSUPERVISED</span><strong>从无标签数据发现结构</strong></div>
+                </div>
+                <details>
+                  <summary>训练集、验证集与测试集 <span>+</span></summary>
+                  <div class="details-content">
+                    <p>训练集用于更新参数；验证集用于选择模型与调节超参数；测试集只在最后评估时使用，用来近似估计模型面对未来数据时的表现。</p>
+                  </div>
+                </details>
+                <div class="tag-row"><span>#梯度下降</span><span>#损失函数</span><span>#泛化</span></div>
+              </div>
+            </article>
+
+            <article
+              class="module-card reveal"
+              id="module-03"
+              data-category="deep"
+              data-title="神经网络与反向传播"
+              data-keywords="神经网络 感知机 激活函数 ReLU Sigmoid 反向传播 梯度 参数 隐藏层 深度学习"
+            >
+              <div class="module-rail">
+                <span>03</span>
+                <button class="lesson-toggle" type="button" aria-label="标记神经网络与反向传播为已完成" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7" /></svg>
+                </button>
+              </div>
+              <div class="module-body">
+                <div class="module-meta">
+                  <span>DEEP LEARNING</span><i></i><span>22 MIN</span>
+                </div>
+                <h3>从线性变换到深层表示</h3>
+                <p>
+                  一层网络完成仿射变换与非线性激活。多层堆叠后，早期层学习局部特征，深层逐步组合出更抽象的语义表示。
+                </p>
+                <div class="code-card">
+                  <div class="code-head"><span>PYTORCH / MINIMAL MLP</span><button class="copy-button" type="button" data-copy="z = relu(x @ W1 + b1)\ny = softmax(z @ W2 + b2)" aria-label="复制最小神经网络代码"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button></div>
+                  <pre><code>z = relu(x @ W1 + b1)
+y = softmax(z @ W2 + b2)</code></pre>
+                </div>
+                <div class="insight">
+                  <span>关键直觉</span>
+                  <p>没有激活函数，多层线性变换仍等价于一次线性变换；非线性让网络具备逼近复杂函数的能力。</p>
+                </div>
+                <details>
+                  <summary>反向传播在做什么？<span>+</span></summary>
+                  <div class="details-content">
+                    <p>前向传播计算预测与损失；反向传播利用链式法则，从输出层向输入端逐层计算损失对各参数的偏导，再由优化器更新参数。</p>
+                  </div>
+                </details>
+                <div class="tag-row"><span>#MLP</span><span>#链式法则</span><span>#非线性</span></div>
+              </div>
+            </article>
+
+            <article
+              class="module-card reveal"
+              id="module-04"
+              data-category="deep"
+              data-title="计算机视觉"
+              data-keywords="计算机视觉 CNN 卷积神经网络 卷积 池化 图像分类 目标检测 特征图"
+            >
+              <div class="module-rail">
+                <span>04</span>
+                <button class="lesson-toggle" type="button" aria-label="标记计算机视觉为已完成" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7" /></svg>
+                </button>
+              </div>
+              <div class="module-body">
+                <div class="module-meta">
+                  <span>DEEP LEARNING</span><i></i><span>20 MIN</span>
+                </div>
+                <h3>卷积网络看见什么</h3>
+                <p>
+                  卷积核在图像上滑动，用局部连接和权重共享提取边缘、纹理与形状。池化降低空间分辨率，同时保留主要响应。
+                </p>
+                <div class="conv-demo" aria-label="卷积层和池化层示意图">
+                  <div class="pixel-grid">
+                    <i></i><i></i><i class="on"></i><i></i>
+                    <i></i><i class="on"></i><i class="on"></i><i></i>
+                    <i class="on"></i><i class="on"></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                  <span class="conv-arrow">CONV →</span>
+                  <div class="feature-stack" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <span class="conv-arrow">POOL →</span>
+                  <div class="feature-vector"><b>CAT</b><small>0.91</small></div>
+                </div>
+                <div class="concept-grid two">
+                  <div><span>局部连接</span><strong>邻域像素共同形成特征</strong></div>
+                  <div><span>权重共享</span><strong>同一卷积核扫描整张图</strong></div>
+                </div>
+                <div class="tag-row"><span>#CNN</span><span>#特征提取</span><span>#图像识别</span></div>
+              </div>
+            </article>
+
+            <article
+              class="module-card reveal"
+              id="module-05"
+              data-category="deep"
+              data-title="自然语言处理与 Transformer"
+              data-keywords="自然语言处理 NLP Transformer 注意力 Attention Token 词向量 编码器 解码器"
+            >
+              <div class="module-rail">
+                <span>05</span>
+                <button class="lesson-toggle" type="button" aria-label="标记语言与 Transformer 为已完成" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7" /></svg>
+                </button>
+              </div>
+              <div class="module-body">
+                <div class="module-meta">
+                  <span>DEEP LEARNING</span><i></i><span>24 MIN</span>
+                </div>
+                <h3>注意力：找到上下文中的重点</h3>
+                <p>
+                  Transformer 把文本切成 token，通过自注意力让每个位置动态读取其他位置的信息。相比循环网络，它更适合并行训练和长距离依赖建模。
+                </p>
+                <div class="formula-panel">
+                  <div>
+                    <span>缩放点积注意力</span>
+                    <code>Attention(Q, K, V) = softmax(QKᵀ / √d<sub>k</sub>)V</code>
+                  </div>
+                  <button class="copy-button" type="button" data-copy="Attention(Q, K, V) = softmax(QKᵀ / √dk)V" aria-label="复制注意力公式">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                  </button>
+                </div>
+                <div class="attention-map" aria-label="注意力权重热图">
+                  <span>它</span><span>让</span><span>机器</span><span>理解</span><span>语言</span>
+                  <i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i>
+                  <i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i><i class="a4"></i>
+                  <i class="a3"></i><i class="a4"></i><i class="a5"></i><i class="a4"></i><i class="a3"></i>
+                  <i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i>
+                  <i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i><i class="a4"></i>
+                </div>
+                <details>
+                  <summary>Q、K、V 分别表示什么？<span>+</span></summary>
+                  <div class="details-content">
+                    <p>可以把 Query 理解为“我在找什么”，Key 是“我能提供什么线索”，Value 是“我实际携带的信息”。注意力权重决定当前位置应从其他位置聚合多少 Value。</p>
+                  </div>
+                </details>
+                <div class="tag-row"><span>#Transformer</span><span>#自注意力</span><span>#大语言模型</span></div>
+              </div>
+            </article>
+
+            <article
+              class="module-card reveal"
+              id="module-06"
+              data-category="generative"
+              data-title="生成式 AI 与强化学习"
+              data-keywords="生成式AI 大模型 大语言模型 扩散模型 GAN 强化学习 奖励 策略 RAG 提示词 AI安全"
+            >
+              <div class="module-rail">
+                <span>06</span>
+                <button class="lesson-toggle" type="button" aria-label="标记生成式 AI 与强化学习为已完成" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7" /></svg>
+                </button>
+              </div>
+              <div class="module-body">
+                <div class="module-meta">
+                  <span>GENERATIVE</span><i></i><span>26 MIN</span>
+                </div>
+                <h3>生成、行动与对齐</h3>
+                <p>
+                  生成式模型学习数据的概率分布，再从中采样新内容；强化学习智能体则在试错中学习长期收益最大的策略。现实系统常把两者与检索、工具和安全约束结合。
+                </p>
+                <div class="pillar-grid">
+                  <div>
+                    <span>01</span>
+                    <strong>生成</strong>
+                    <p>LLM 预测下一个 token，扩散模型逐步去噪生成图像。</p>
+                  </div>
+                  <div>
+                    <span>02</span>
+                    <strong>增强</strong>
+                    <p>RAG 从外部知识库检索证据，减少仅依赖参数的局限。</p>
+                  </div>
+                  <div>
+                    <span>03</span>
+                    <strong>对齐</strong>
+                    <p>用反馈与评估约束有用性、真实性和安全性。</p>
+                  </div>
+                </div>
+                <div class="insight">
+                  <span>工程判断</span>
+                  <p>生成式 AI 的输出是概率性结果。高风险场景应保留人工复核、来源引用、权限控制和可回退流程。</p>
+                </div>
+                <div class="tag-row"><span>#LLM</span><span>#RAG</span><span>#强化学习</span><span>#AI 安全</span></div>
+              </div>
+            </article>
+          </div>
+
+          <section class="concept-section reveal" id="concept-map">
+            <div class="section-head compact">
+              <div>
+                <p class="section-index">02 — KNOWLEDGE MAP</p>
+                <h2>概念不是孤岛</h2>
+              </div>
+              <p>从数据到部署，沿着一条主线理解每个环节为何存在。</p>
+            </div>
+            <div class="knowledge-map">
+              <div class="map-node start">
+                <span>01 · DATA</span>
+                <strong>数据</strong>
+                <p>样本、特征、标签</p>
+              </div>
+              <div class="map-link"><i></i><span>表示</span></div>
+              <div class="map-node">
+                <span>02 · MODEL</span>
+                <strong>模型</strong>
+                <p>参数、结构、假设</p>
+              </div>
+              <div class="map-link"><i></i><span>优化</span></div>
+              <div class="map-node">
+                <span>03 · TRAIN</span>
+                <strong>训练</strong>
+                <p>损失、梯度、更新</p>
+              </div>
+              <div class="map-link"><i></i><span>评估</span></div>
+              <div class="map-node accent">
+                <span>04 · DEPLOY</span>
+                <strong>应用</strong>
+                <p>泛化、评估、对齐</p>
+              </div>
+            </div>
+            <div class="axioms">
+              <article><span>01</span><h3>数据决定上限</h3><p>分布偏差、标签噪声与覆盖不足，会沿训练过程进入模型行为。</p></article>
+              <article><span>02</span><h3>损失塑造行为</h3><p>模型会忠实地优化你写下的目标，但这个目标未必等于你真正想要的。</p></article>
+              <article><span>03</span><h3>评估先于相信</h3><p>单次演示不能代表稳定能力。要用代表性数据、明确标准和边界条件评估。</p></article>
+            </div>
+          </section>
+
+          <section class="quiz-section reveal" id="quiz">
+            <div class="section-head compact">
+              <div>
+                <p class="section-index">03 — QUICK CHECK</p>
+                <h2>检验你的直觉</h2>
+              </div>
+              <p>四道小题，不追求记忆，只检查概念是否真正连起来。</p>
+            </div>
+            <form id="quiz-form" novalidate>
+              <fieldset class="quiz-question" data-answer="b">
+                <legend><span>01</span> 训练误差很低、测试误差很高，最可能是什么问题？</legend>
+                <label><input type="radio" name="q1" value="a" /><span>欠拟合</span></label>
+                <label><input type="radio" name="q1" value="b" /><span>过拟合</span></label>
+                <label><input type="radio" name="q1" value="c" /><span>学习率过高</span></label>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="c">
+                <legend><span>02</span> 神经网络中激活函数的主要作用是什么？</legend>
+                <label><input type="radio" name="q2" value="a" /><span>减少训练样本</span></label>
+                <label><input type="radio" name="q2" value="b" /><span>存储全部历史数据</span></label>
+                <label><input type="radio" name="q2" value="c" /><span>引入非线性表达能力</span></label>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="a">
+                <legend><span>03</span> Transformer 的自注意力机制主要解决什么？</legend>
+                <label><input type="radio" name="q3" value="a" /><span>建模序列位置间的动态关联</span></label>
+                <label><input type="radio" name="q3" value="b" /><span>压缩所有图片尺寸</span></label>
+                <label><input type="radio" name="q3" value="c" /><span>替代数据库查询</span></label>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="b">
+                <legend><span>04</span> RAG 最核心的价值是什么？</legend>
+                <label><input type="radio" name="q4" value="a" /><span>让模型不再需要训练</span></label>
+                <label><input type="radio" name="q4" value="b" /><span>结合外部知识检索提供上下文</span></label>
+                <label><input type="radio" name="q4" value="c" /><span>保证生成内容绝对正确</span></label>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">提交答案</button>
+                <p id="quiz-result" role="status" aria-live="polite">选择每道题的答案后提交。</p>
+              </div>
+            </form>
+          </section>
+
+          <section class="toolbox-section reveal" id="toolbox">
+            <div class="section-head compact">
+              <div>
+                <p class="section-index">04 — FIELD KIT</p>
+                <h2>继续探索的工具箱</h2>
+              </div>
+            </div>
+            <div class="resource-list">
+              <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noreferrer">
+                <span>COURSE</span>
+                <strong>Google Machine Learning Crash Course</strong>
+                <p>从概念到实践的系统入门课程</p>
+                <i>↗</i>
+              </a>
+              <a href="https://www.deeplearning.ai/" target="_blank" rel="noreferrer">
+                <span>LEARNING</span>
+                <strong>DeepLearning.AI</strong>
+                <p>深度学习与大模型相关课程资源</p>
+                <i>↗</i>
+              </a>
+              <a href="https://pytorch.org/tutorials/" target="_blank" rel="noreferrer">
+                <span>DOCS</span>
+                <strong>PyTorch Tutorials</strong>
+                <p>用代码把模型概念真正跑起来</p>
+                <i>↗</i>
+              </a>
+              <a href="https://paperswithcode.com/" target="_blank" rel="noreferrer">
+                <span>RESEARCH</span>
+                <strong>Papers with Code</strong>
+                <p>连接论文、任务、数据集与实现</p>
+                <i>↗</i>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M7 13.5 20 6l13 7.5v13L20 34 7 26.5z" /><circle cx="20" cy="20" r="4.5" /><path d="M20 6v9.5M7 13.5l8.2 4.7M33 13.5l-8.2 4.7M7 26.5l8.2-4.7M33 26.5l-8.2-4.7M20 34v-9.5" /></svg>
+            </span>
+            <span><strong>AI FIELD NOTES</strong><small>人工智能课程笔记</small></span>
+          </a>
+          <p>理解原理，保持怀疑，动手验证。</p>
+        </div>
+        <div class="footer-links">
+          <a href="#roadmap">课程</a>
+          <a href="#quiz">自测</a>
+          <a href="#toolbox">资源</a>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+        <p class="copyright">Built for curious minds · <span id="current-year">2026</span></p>
+      </div>
+    </footer>
+
+    <div class="search-overlay" id="search-overlay" aria-hidden="true">
+      <button class="search-backdrop" type="button" aria-label="关闭搜索"></button>
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+          <label class="sr-only" for="search-input" id="search-title">搜索课程笔记</label>
+          <input id="search-input" type="search" placeholder="搜索概念、模型或章节…" autocomplete="off" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="search-results" id="search-results">
+          <p class="search-hint">试试搜索“梯度”“注意力”或“过拟合”</p>
+        </div>
+        <div class="search-footer"><span>↑↓ 浏览</span><span>↵ 打开</span><span>AI FIELD NOTES</span></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

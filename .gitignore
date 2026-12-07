@@ -1,0 +1,8 @@
+# Local tooling
+.tools/
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
